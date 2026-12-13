@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.tmp/
+tests/baseline/shots/
+
+tests/visual/diff/
