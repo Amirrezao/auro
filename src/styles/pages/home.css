@@ -1,0 +1,669 @@
+/* Home page: hero, statement, colour rooms, six stones, journey, made-around-you, quote and promises. */
+/* hero */
+.hero {
+  /* size of the big word and width of the hero ring, shared so the ring can be placed against the letters */
+  --word-size: clamp(7.375rem, 27vw, 26.875rem);
+  --ring-w: min(58vw, 680px);
+  position: relative;
+  padding: clamp(24px, 4vw, 56px) 0 clamp(36px, 5vw, 70px);
+  overflow: hidden;
+}
+.word {
+  font: italic 400 var(--word-size) / 0.8 var(--display);
+  letter-spacing: -0.045em;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+.word span {
+  display: inline-block;
+  animation: rise var(--dur-6) var(--ease-out) both;
+}
+.word span:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.word span:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.word span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.word span:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.word span:nth-child(6) {
+  animation-delay: 0.25s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+.hring {
+  position: relative;
+  width: var(--ring-w);
+  /* The letters end 5.5% of the word size above its box; the drop's point sits 19% of the ring width down its picture.
+     The point rests 10 px (the height of the float) plus 3% of the ring width below the letters, so even at the top of
+     its float a clear gap stays between the ring and the word. */
+  margin: calc(var(--word-size) * -0.055 - var(--ring-w) * 0.16 + 10px) auto 0;
+  z-index: 2;
+  animation: floatin 1.4s var(--ease-out) 0.35s both;
+}
+.hring {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.hcap {
+  display: block;
+  width: max-content;
+  margin: -4px auto 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--grey);
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+  transition:
+    background-size var(--dur-3) var(--ease-out),
+    color var(--dur-3);
+}
+.hring:hover .hcap,
+.hring:focus-visible .hcap {
+  color: var(--fg);
+  background-size: 100% 1px;
+}
+.hring:focus-visible {
+  outline-offset: 8px;
+}
+.hring img {
+  width: 100%;
+  filter: drop-shadow(0 40px 50px oklch(0 0 0 / 0.22)) drop-shadow(0 8px 10px oklch(0 0 0 / 0.12));
+  animation: bob 7s ease-in-out 2s infinite;
+}
+@keyframes floatin {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.hmeta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-top: clamp(20px, 3vw, 40px);
+}
+.hmeta p {
+  max-width: 19.89em;
+  color: var(--grey);
+}
+.hmeta p:last-child {
+  justify-self: end;
+  text-align: end;
+}
+
+/* every kind of piece, straight after the hero */
+.kinds {
+  padding: 0 0 clamp(48px, 6vw, 96px);
+}
+.kind4 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.kind {
+  --hue: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+.kframe {
+  aspect-ratio: 4/3;
+  background: oklch(var(--frame-L) var(--frame-C) var(--hue));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.kframe img {
+  width: 58%;
+  filter: drop-shadow(0 18px 20px oklch(0 0 0 / 0.24));
+  transition: transform var(--dur-5) var(--ease-out);
+}
+.kind:hover .kframe img {
+  transform: scale(1.07) rotate(-4deg);
+}
+.kind strong {
+  font: 400 clamp(1.625rem, 2.3vw, 2.25rem)/1 var(--display);
+  letter-spacing: -0.015em;
+}
+.kind .kmeta {
+  font-size: 0.8125rem;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+.kind:focus-visible {
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .kind4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 12px;
+  }
+  .kframe {
+    aspect-ratio: 1;
+  }
+}
+
+/* statement */
+.state {
+  padding: clamp(70px, 11vw, 170px) 0;
+  border-top: 1px solid var(--rule);
+}
+.state p {
+  font: 400 clamp(2.125rem, 4.6vw, 4.5rem)/1.06 var(--display);
+  max-width: 9.2em;
+  letter-spacing: -0.01em;
+}
+.state p em {
+  color: var(--grey);
+}
+.state .by {
+  font: 500 0.875rem/1 var(--body);
+  color: var(--grey);
+  margin-top: 30px;
+  letter-spacing: 0;
+  max-width: none;
+}
+
+/* colour rooms */
+.room {
+  --c: oklch(0% 0 0);
+  background: var(--c);
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(100svh, 900px);
+}
+.room .txt {
+  padding: clamp(40px, 6vw, 96px) var(--gut);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.room .no {
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+.room h2 {
+  font: italic 400 clamp(5.625rem, 13vw, 13.75rem)/0.85 var(--display);
+  letter-spacing: -0.04em;
+}
+.room .line {
+  font-size: 1.125rem;
+  max-width: 22.54em;
+  opacity: 0.85;
+  margin-top: 22px;
+}
+.room .acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid oklch(1 0 0 / 0.28);
+}
+.list a {
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid oklch(1 0 0 / 0.28);
+  text-decoration: none;
+  font: 400 clamp(1.375rem, 2.2vw, 1.875rem)/1.1 var(--display);
+  transition: padding var(--dur-3);
+}
+.list a span {
+  font: 500 0.9375rem/1 var(--body);
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.list a:hover {
+  padding-inline-start: 12px;
+}
+.room .pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--c) 55%, var(--paper) 18%),
+    var(--c) 70%
+  );
+  overflow: hidden;
+  text-decoration: none;
+}
+.room .pic img.main {
+  width: 76%;
+  max-width: 620px;
+  filter: drop-shadow(0 40px 50px oklch(0 0 0 / 0.45));
+  transition: transform var(--dur-6) var(--ease-out);
+}
+.room .pic:hover img.main {
+  transform: scale(1.04);
+}
+.room .pic img.loose {
+  position: absolute;
+  width: 17%;
+  inset-inline-end: 7%;
+  bottom: 7%;
+  filter: drop-shadow(0 16px 20px oklch(0 0 0 / 0.5));
+  transition: transform var(--dur-6) var(--ease-out);
+}
+.room .pic:hover img.loose {
+  transform: rotate(-12deg) translateY(-8px);
+}
+
+/* six stones */
+.stones6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.stone6 {
+  --hue: 20;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sframe {
+  aspect-ratio: 3/4;
+  background: oklch(var(--frame-L) var(--frame-C) var(--hue));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 6px;
+  transition: background var(--dur-3);
+}
+.sframe img {
+  width: 62%;
+  filter: drop-shadow(0 18px 20px oklch(0 0 0 / 0.28));
+  transition:
+    transform var(--dur-5) var(--ease-out),
+    opacity var(--dur-4);
+}
+.stone6:hover .sframe img {
+  transform: rotate(-10deg) scale(1.1);
+}
+.stone6 strong {
+  font: italic 400 clamp(1.875rem, 2.6vw, 2.625rem)/1 var(--display);
+  letter-spacing: -0.02em;
+}
+.stone6 .snote {
+  font-size: 0.875rem;
+  color: var(--grey);
+  line-height: 1.4;
+}
+.stone6 .scount {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.stone6:focus-visible {
+  outline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  .stones6 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 14px;
+  }
+}
+@media (max-width: 600px) {
+  .stones6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* journey */
+.journey {
+  background: var(--ink);
+  color: var(--bone-2);
+  padding: clamp(70px, 10vw, 150px) 0 clamp(40px, 6vw, 80px);
+}
+.jhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.jhead h2 {
+  font-size: clamp(3.75rem, 8.5vw, 8.75rem);
+  letter-spacing: -0.03em;
+}
+.jhead h2 em {
+  color: oklch(55% 0.0095 84.6);
+}
+.jhead p {
+  color: var(--ink-grey);
+  max-width: 23.87em;
+}
+.jgrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+.jstage {
+  position: sticky;
+  top: 84px;
+  height: min(620px, calc(100svh - 120px));
+  display: grid;
+  place-items: center;
+}
+.jlayer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(60px) scale(0.94);
+  transition:
+    opacity var(--dur-5) var(--ease),
+    transform var(--dur-6) var(--ease-out),
+    filter var(--dur-5) var(--ease);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.jlayer[data-pos='past'] {
+  opacity: 0;
+  transform: scale(1.14);
+  filter: blur(10px);
+}
+.jlayer[data-pos='next'] {
+  opacity: 0;
+  transform: translateY(60px) scale(0.94);
+  filter: blur(4px);
+}
+.jlayer[data-pos='on'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+.jlayer svg,
+.jlayer img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px oklch(0 0 0 / 0.6));
+}
+.jlayer[data-l='0'] img {
+  width: 74%;
+  height: 74%;
+}
+.jlayer[data-l='1'] img {
+  width: 54%;
+  height: 54%;
+}
+.jlayer[data-l='2'] img,
+.jlayer[data-l='3'] img {
+  width: 88%;
+  height: 88%;
+}
+.jstage::before {
+  content: '';
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(51.9% 0.1 163.7 / 0.55), transparent 68%);
+}
+.jsteps {
+  padding: 16svh 0 20svh;
+}
+.jstep {
+  min-height: 46svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 29.17em;
+  opacity: 0.62;
+  transition: opacity var(--dur-4);
+}
+.jstep.on {
+  opacity: 1;
+}
+.jnum {
+  font-size: 0.875rem;
+  color: var(--ink-grey);
+}
+.jstep h3 {
+  font: italic 400 clamp(3.25rem, 6vw, 6rem)/0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.jstep p {
+  color: oklch(82.73% 0.0089 84.6);
+  font-size: 1.125rem;
+}
+.jstep .jmeta {
+  font-size: 0.875rem;
+  color: oklch(80% 0.0095 84.6);
+}
+
+/* made around you */
+.trio3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.tile {
+  --c: oklch(0% 0 0);
+  position: relative;
+  background: var(--c);
+  color: var(--paper);
+  text-decoration: none;
+  min-height: min(78svh, 660px);
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.tile .tvis {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-6) var(--ease-out);
+}
+.tile:hover .tvis {
+  transform: scale(1.05);
+}
+.tile h3 {
+  font: italic 400 clamp(2.875rem, 4.6vw, 4.75rem)/0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.tile p {
+  opacity: 0.8;
+  max-width: 21.22em;
+}
+.tile .go {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.tile .go::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--dur-3);
+}
+.tile:hover .go::after {
+  width: 56px;
+}
+/* the three tiles share one visual language: loose stones laid out on the colour, about the same visual weight in each */
+.tgems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9% 12%;
+  width: min(64%, 300px);
+}
+.tgems picture,
+.tcuts picture {
+  display: block;
+  min-width: 0;
+}
+.tgems picture:nth-child(even) {
+  translate: 0 30%;
+}
+.tgems img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 14px oklch(0 0 0 / 0.45));
+}
+.tmonths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 6px;
+  width: 84%;
+}
+.tmonths span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.6875rem;
+  opacity: 0.75;
+}
+.tmonths svg,
+.tmonths img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px oklch(0 0 0 / 0.4));
+}
+/* five cuts hung like a necklace: the outer stones higher, the middle one lowest and largest */
+.tcuts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  width: 100%;
+}
+.tcuts picture {
+  flex: 0 0 17%;
+}
+.tcuts picture:nth-child(1),
+.tcuts picture:nth-child(5) {
+  translate: 0 -42%;
+}
+.tcuts picture:nth-child(2),
+.tcuts picture:nth-child(4) {
+  translate: 0 -8%;
+}
+.tcuts picture:nth-child(3) {
+  flex-basis: 25%;
+  translate: 0 14%;
+}
+.tcuts img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 12px oklch(0 0 0 / 0.45));
+}
+/* on wide screens the tiles share rows, so the pictures, titles, text and links line up across all three */
+@media (min-width: 1101px) {
+  .trio3 {
+    grid-template-rows: minmax(min(52svh, 460px), 1fr) auto auto auto;
+  }
+  .tile {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 16px;
+    min-height: 0;
+  }
+  .tile .tvis {
+    align-self: stretch;
+  }
+}
+
+/* quote + promises */
+.quote {
+  background: var(--ink);
+  color: var(--bone-2);
+  padding: clamp(80px, 12vw, 180px) 0;
+  text-align: center;
+}
+.quote p {
+  font: italic 400 clamp(2.5rem, 6vw, 6rem)/1.02 var(--display);
+  max-width: 8.3em;
+  margin: 0 auto;
+  letter-spacing: -0.02em;
+}
+.quote .by {
+  font: 500 0.875rem/1 var(--body);
+  font-style: normal;
+  color: oklch(63.75% 0.0095 84.6);
+  margin-top: 34px;
+  letter-spacing: 0;
+}
+.prom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.prom div {
+  padding: 34px 0;
+  padding-inline-end: 28px;
+}
+.prom div + div {
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--rule);
+}
+.prom h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.prom p {
+  color: var(--grey);
+  max-width: 22.54em;
+}
+
+.room .pic {
+  position: relative;
+}
+.room .pic img.main {
+  position: relative;
+  z-index: 1;
+}
+.room .pic .sheen {
+  z-index: 2;
+}

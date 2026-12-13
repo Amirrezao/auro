@@ -1,0 +1,92 @@
+/* Opening moment. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--ink);
+  color: var(--bone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-6) var(--ease-in-out);
+}
+#intro.out {
+  clip-path: inset(0 0 100% 0);
+}
+.intro-on body {
+  overflow: hidden;
+}
+.imark {
+  position: relative;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(5.25rem, 15vw, 14.375rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.imark .ink {
+  color: oklch(28.43% 0.0036 106.6);
+  display: block;
+  animation: inkIn var(--dur-6) 0.1s var(--ease) both;
+}
+.imark .glint {
+  position: absolute;
+  /* the italic letters lean past their box (the final e most of all), and a text fill is only painted inside the box:
+     the fill layer reaches 0.2em further on every side, padded by the same amount so its letters stay on the ink's */
+  inset: -0.2em;
+  padding: 0.2em;
+  color: transparent;
+  background: linear-gradient(
+      105deg,
+      var(--bone) 38%,
+      var(--glint) 45%,
+      var(--paper) 49%,
+      var(--bone) 53%,
+      transparent 62%
+    )
+    100% 0/300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: glint 1.7s 0.35s var(--ease-sweep) forwards;
+}
+.icut {
+  display: block;
+  height: 1px;
+  width: min(380px, 60vw);
+  background: linear-gradient(90deg, transparent, var(--glint), transparent);
+  transform: scaleX(0);
+  animation: cut var(--dur-5) 1.2s var(--ease-out) forwards;
+}
+.isub {
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  color: oklch(67.66% 0.0121 89.8);
+  opacity: 0;
+  animation: inkIn var(--dur-5) 1.5s var(--ease) forwards;
+}
+@keyframes inkIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes cut {
+  to {
+    transform: scaleX(1);
+  }
+}

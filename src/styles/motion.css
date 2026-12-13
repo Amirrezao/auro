@@ -1,0 +1,111 @@
+/* Motion tokens: how long, and how it moves. Every transition and animation in the stylesheets uses these.
+   Durations are a short scale; the easings are one calm curve out, one for things that travel and come back, and two springs.
+   A spring is written as linear() points from a damped-spring model (the first overshoots about 9%, the soft one about 1.5%); a spring needs its own duration. */
+:root {
+  --dur-1: 0.15s; /* colour and opacity changes on hover */
+  --dur-2: 0.25s; /* small movements */
+  --dur-3: 0.35s; /* panels, menu links */
+  --dur-4: 0.5s; /* cards, drawers */
+  --dur-5: 0.8s; /* pictures settling */
+  --dur-6: 1.2s; /* large reveals */
+  --dur-spring: 0.8s;
+
+  --ease: ease;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-sweep: cubic-bezier(0.6, 0.05, 0.25, 1); /* a light sweeping across a mark */
+  --ease-pop: cubic-bezier(
+    0.3,
+    1.6,
+    0.5,
+    1
+  ); /* a quick pop that runs past and comes back inside one keyframe */
+  --ease-leave: cubic-bezier(0.4, 0, 0.2, 1); /* a page leaving: starts gently, gets out of the way */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* a page arriving: quick at first, a long soft landing */
+  --spring: var(--ease-out);
+  --spring-soft: var(--ease-out);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(
+      0,
+      0.046 3.1%,
+      0.159 6.2%,
+      0.308 9.4%,
+      0.469 12.5%,
+      0.624 15.6%,
+      0.761 18.8%,
+      0.874 21.9%,
+      0.962 25%,
+      1.025 28.1%,
+      1.066 31.2%,
+      1.087 34.4%,
+      1.095 37.5%,
+      1.091 40.6%,
+      1.081 43.8%,
+      1.068 46.9%,
+      1.052 50%,
+      1.038 53.1%,
+      1.024 56.2%,
+      1.013 59.4%,
+      1.005 62.5%,
+      0.998 65.6%,
+      0.994 68.8%,
+      0.992 71.9%,
+      0.991 75%,
+      0.991 78.1%,
+      0.992 81.2%,
+      0.993 84.4%,
+      0.995 87.5%,
+      0.996 90.6%,
+      0.998 93.8%,
+      0.999 96.9%,
+      1
+    );
+    --spring-soft: linear(
+      0,
+      0.033 3.6%,
+      0.114 7.1%,
+      0.221 10.7%,
+      0.337 14.3%,
+      0.453 17.9%,
+      0.561 21.4%,
+      0.657 25%,
+      0.74 28.6%,
+      0.81 32.1%,
+      0.866 35.7%,
+      0.91 39.3%,
+      0.944 42.9%,
+      0.969 46.4%,
+      0.988 50%,
+      1 53.6%,
+      1.008 57.1%,
+      1.012 60.7%,
+      1.015 64.3%,
+      1.015 67.9%,
+      1.015 71.4%,
+      1.013 75%,
+      1.012 78.6%,
+      1.01 82.1%,
+      1.008 85.7%,
+      1.006 89.3%,
+      1.005 92.9%,
+      1.004 96.4%,
+      1
+    );
+  }
+}
+/* People who ask for less motion: nothing slides, loops or springs; colour and opacity changes stay, very short. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0.1s;
+    --dur-2: 0.12s;
+    --dur-3: 0.12s;
+    --dur-4: 0.12s;
+    --dur-5: 0.12s;
+    --dur-6: 0.12s;
+    --dur-spring: 0.12s;
+    --spring: var(--ease);
+    --spring-soft: var(--ease);
+  }
+}

@@ -1,0 +1,217 @@
+/* Scroll stories: motion driven by the scroll position itself, written in CSS (scroll-driven animations, Baseline since
+   Firefox 159 in October 2026). The browser runs these off the main thread, so no script listens to scrolling for them.
+   Browsers without support, and visitors who ask for less motion, get the script version of the journey and the header line,
+   and still headings that do not drift. */
+/* hidden unless the browser can fill it from the scroll position */
+.readbar {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto;
+  block-size: 2px;
+  background: var(--gold);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* big headings drift in from the right as they come up the screen and out to the left as they leave it; while the whole
+       heading is on screen it rests exactly in line with the text (so a page's top heading never loads pushed sideways) */
+    .shead h2,
+    .phead h1,
+    .jhead h2,
+    .quote p:first-child,
+    .fbig {
+      animation: kin linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .room .pic {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* the statement: each word comes up from a pale tone as it rises through the screen, a hair later than the one before */
+    .state p:not(.by) .wd {
+      animation: say linear both;
+      animation-timeline: view();
+      animation-range: cover calc(6% + var(--i) * 0.7%) cover calc(34% + var(--i) * 0.7%);
+    }
+
+    /* the header gains its hairline after the first few pixels of scrolling */
+    .top {
+      animation: topline linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 12px;
+    }
+
+    /* Rough to ring: each stage of text has its own view timeline; the picture for that stage reads it through
+     timeline-scope, comes forward while its text crosses the middle of the screen and steps back as the next arrives */
+    .journey {
+      timeline-scope: --j0, --j1, --j2, --j3;
+    }
+    .jstep[data-i='0'] {
+      view-timeline: --j0 block;
+    }
+    .jstep[data-i='1'] {
+      view-timeline: --j1 block;
+    }
+    .jstep[data-i='2'] {
+      view-timeline: --j2 block;
+    }
+    .jstep[data-i='3'] {
+      view-timeline: --j3 block;
+    }
+    .jlayer {
+      transition: none;
+      animation: jmid linear both;
+      animation-range: cover 25% cover 75%;
+    }
+    .jlayer[data-l='0'] {
+      animation-name: jfirst;
+      animation-timeline: --j0;
+    }
+    .jlayer[data-l='1'] {
+      animation-timeline: --j1;
+    }
+    .jlayer[data-l='2'] {
+      animation-timeline: --j2;
+    }
+    .jlayer[data-l='3'] {
+      animation-name: jlast;
+      animation-timeline: --j3;
+    }
+    .jstep,
+    .jstep.on {
+      transition: none;
+      animation: jtext linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 75%;
+    }
+    /* on a phone the picture sits above the text, so the reading line is the space left under it */
+    @media (max-width: 1100px) {
+      .journey .jstep[data-i] {
+        view-timeline-inset: calc(46svh + 64px) 0;
+      }
+      .jstep,
+      .jstep.on {
+        animation-timeline: view(block calc(46svh + 64px) 0);
+      }
+    }
+
+    /* a thin line under the header that fills as an article is read */
+    .readbar {
+      display: block;
+      animation: readfill linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes kin {
+  entry 0% {
+    transform: translate3d(3.5%, 0, 0);
+  }
+  entry 100%,
+  exit 0% {
+    transform: none;
+  }
+  exit 100% {
+    transform: translate3d(-3.5%, 0, 0);
+  }
+}
+
+/* words not yet lit are the readable grey (4.5:1 against the page), then take their own colour */
+@keyframes say {
+  from {
+    color: var(--grey);
+  }
+}
+@keyframes drift {
+  from {
+    translate: 0 5%;
+  }
+  to {
+    translate: 0 -5%;
+  }
+}
+@keyframes topline {
+  from {
+    border-bottom-color: transparent;
+  }
+  to {
+    border-bottom-color: var(--rule);
+  }
+}
+@keyframes jmid {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+  40%,
+  60% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+}
+@keyframes jfirst {
+  0%,
+  60% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+}
+@keyframes jlast {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+  40%,
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+}
+/* stages out of view dim, but never below the 4.5:1 text contrast */
+@keyframes jtext {
+  0% {
+    opacity: 0.62;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.62;
+  }
+}
+@keyframes readfill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

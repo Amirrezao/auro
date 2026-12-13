@@ -1,0 +1,119 @@
+/* Birthstone guide. */
+/* birthstones */
+.bwrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  padding-bottom: 100px;
+}
+.bring {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.bring::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+.bm {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: 12.5%;
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: oklch(63.75% 0.0095 84.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition:
+    transform var(--dur-spring) var(--spring),
+    color var(--dur-3);
+}
+.bm svg,
+.bm img {
+  width: 70%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px oklch(0 0 0 / 0.6));
+}
+.bm span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.bm:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+  color: var(--paper);
+}
+.bm[aria-pressed='true'] {
+  transform: translate(-50%, -50%) scale(1.22);
+  color: var(--paper);
+}
+.bm:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.bcenter {
+  position: absolute;
+  inset: 24%;
+  display: grid;
+  place-items: center;
+}
+.bcore {
+  --hue: 20;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, oklch(52% 0.19 var(--hue) / 0.4), transparent 65%);
+}
+.bcore svg,
+.bcore img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 28px oklch(0 0 0 / 0.6));
+}
+.bside .bmonth {
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.bside h2 {
+  font: italic 400 clamp(4rem, 7vw, 7.5rem)/0.9 var(--display);
+  letter-spacing: -0.035em;
+  margin: 10px 0 18px;
+}
+.bside .bt {
+  font-size: 1.1875rem;
+  max-width: 27.85em;
+}
+.bside .bfact {
+  color: var(--grey);
+  margin: 12px 0 36px;
+  font-size: 0.875rem;
+}
+.bside h3 {
+  font-size: 1.875rem;
+  margin-bottom: 8px;
+}
+.balso {
+  margin: 10px 0 28px;
+  font-size: 0.9375rem;
+  color: var(--grey);
+}
+.bgift {
+  margin: 20px 0 0;
+}

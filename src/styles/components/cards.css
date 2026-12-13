@@ -1,0 +1,178 @@
+/* Product cards and the grids that hold them. */
+/* cards */
+.idx {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(36px, 4vw, 64px) clamp(14px, 1.6vw, 24px);
+}
+.row4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px clamp(14px, 1.6vw, 24px);
+}
+.row3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px clamp(14px, 1.6vw, 24px);
+}
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px clamp(14px, 1.6vw, 24px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  grid-column: span 4;
+  min-width: 0;
+}
+.row4 .card,
+.row3 .card,
+.row2 .card {
+  grid-column: auto;
+}
+.card.w5 {
+  grid-column: span 5;
+}
+.card.w7 {
+  grid-column: span 7;
+}
+.card.w6 {
+  grid-column: span 6;
+}
+.card.off {
+  margin-top: clamp(40px, 8vw, 120px);
+}
+.artbox {
+  position: relative;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.frame {
+  --hue: 20;
+  position: relative;
+  aspect-ratio: 4/5;
+  background: oklch(var(--frame-L) var(--frame-C) var(--hue));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-decoration: none;
+  transition: background var(--dur-3);
+}
+.w7 .frame,
+.w6 .frame {
+  aspect-ratio: 7/6;
+}
+.frame img.photo {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 26px oklch(0 0 0 / 0.22));
+  transition:
+    transform var(--dur-5) var(--ease-out),
+    opacity var(--dur-4);
+}
+.frame svg {
+  width: 80%;
+  height: 80%;
+}
+.card:hover .frame img.photo {
+  transform: scale(1.06);
+}
+a.frame:focus-visible {
+  outline-offset: -3px;
+}
+.heart {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity var(--dur-2);
+}
+.card:hover .heart,
+.heart:focus-visible,
+.heart[aria-pressed='true'] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .heart {
+    opacity: 1;
+  }
+}
+.heart svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.heart[aria-pressed='true'] svg {
+  fill: var(--heart);
+  stroke: var(--heart);
+}
+.heart.pop svg {
+  animation: hpop var(--dur-3) var(--ease-pop);
+}
+@keyframes hpop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.quick {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--act);
+  color: var(--act-fg);
+  padding: 11px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-2),
+    transform var(--dur-2);
+}
+.card:hover .quick,
+.quick:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .quick {
+    display: none;
+  }
+}
+.cap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  text-decoration: none;
+}
+.cap h3 {
+  font-size: clamp(1.5625rem, 2.2vw, 2.0625rem);
+  line-height: 1;
+}
+.cap .pr {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  align-self: start;
+  padding-top: 6px;
+}
+.cap .sub {
+  grid-column: 1/-1;
+  color: var(--grey);
+  font-size: 0.875rem;
+}
+.cap:hover h3 {
+  font-style: italic;
+}

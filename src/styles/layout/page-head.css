@@ -1,0 +1,47 @@
+/* Title block at the top of inner pages. */
+/* page heads */
+.phead {
+  padding: clamp(36px, 6vw, 90px) 0 clamp(24px, 3vw, 44px);
+}
+.phead h1 {
+  font-size: clamp(4.75rem, 13vw, 13.75rem);
+  letter-spacing: -0.04em;
+}
+.phead p {
+  color: var(--grey);
+  max-width: 34.48em;
+  font-size: 1.125rem;
+  margin-top: 22px;
+}
+.sec {
+  padding: clamp(70px, 10vw, 150px) 0;
+}
+.sec.t0 {
+  padding-top: 0;
+}
+.shead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+.shead h2 {
+  font-size: clamp(3.75rem, 8.5vw, 8.75rem);
+  letter-spacing: -0.03em;
+}
+.shead p {
+  max-width: 25.19em;
+  color: var(--grey);
+}
+.crumb {
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.crumb a {
+  text-decoration: none;
+}
+.crumb a:hover {
+  text-decoration: underline;
+}

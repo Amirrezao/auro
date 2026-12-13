@@ -1,0 +1,61 @@
+/* Dark footer: link columns, giant wordmark and legal row. */
+/* footer */
+footer {
+  background: var(--ink);
+  color: var(--ink-grey);
+  padding: clamp(50px, 7vw, 90px) 0 30px;
+}
+.fcols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+.fcols h2 {
+  font: 500 0.8125rem/1 var(--body);
+  letter-spacing: normal;
+  color: oklch(64% 0.0086 80.7);
+  margin: 0 0 16px;
+}
+.fcols a {
+  display: block;
+  color: var(--bone-2);
+  text-decoration: none;
+  padding: 4px 0;
+}
+.fcols a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fpick select + h2 {
+  margin-top: 26px;
+}
+.fcols select {
+  background: transparent;
+  color: var(--bone-2);
+  border: 1px solid oklch(34.85% 0 0);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.fcols select option {
+  color: var(--ink);
+}
+.fbig {
+  font: italic 400 clamp(5.625rem, 19vw, 18.75rem)/0.8 var(--display);
+  color: var(--bone-2);
+  letter-spacing: -0.045em;
+}
+.frow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid oklch(28.91% 0 0);
+  font-size: 0.875rem;
+}
+.frow strong {
+  color: var(--bone-2);
+  font-weight: 500;
+}

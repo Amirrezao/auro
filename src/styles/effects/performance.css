@@ -1,0 +1,17 @@
+/* Skip work for off-screen sections and keep canvases from flashing during transitions. */
+main > section.sec,
+main > section.quote {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+main > section.sec.t0 {
+  contain-intrinsic-size: auto 1800px;
+}
+/* (the footer is always rendered: skipping it saved little, moved the page height while scrolling to the end and made colour checks read it wrongly) */
+.vt canvas.sheen {
+  opacity: 0 !important;
+  transition: none !important;
+}
+canvas.sheen {
+  transition: none;
+}

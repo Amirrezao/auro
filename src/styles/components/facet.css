@@ -1,0 +1,24 @@
+/* Shape language: soft rounded corners. Picture frames and cards have rounded corners in three sizes; pill-shaped controls keep
+   their round ends and circles stay round. No cut or bevelled corners anywhere, so every browser draws the same shapes. */
+:root {
+  --round-s: 10px;
+  --round-m: 16px;
+  --round-l: 22px;
+}
+.frame,
+.gopt {
+  border-radius: var(--round-m);
+}
+.sframe {
+  border-radius: var(--round-s);
+}
+.tile {
+  border-radius: var(--round-l);
+  overflow: hidden;
+}
+/* focus rings follow the rounded corner and sit just inside the edge, so a picture next to the frame never covers them */
+.frame:focus-visible,
+.gopt:focus-visible,
+.tile:focus-visible {
+  outline-offset: -4px;
+}

@@ -1,0 +1,62 @@
+/* Self-hosted faces. Files live in public/fonts and are Latin subsets (U+0000-00FF plus common punctuation and currency).
+   The "Fallback" faces re-size a system font so text takes the same space before and after the real font arrives:
+   size-adjust is the ratio of text widths measured on this site's own headings and paragraphs, the overrides are the font's
+   vertical metrics divided by that ratio. The system fonts named are metric twins of Times New Roman and Arial. */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 82%;
+  ascent-override: 120.73%;
+  descent-override: 37.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  font-weight: 400;
+  src:
+    local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'),
+    local('Times Italic');
+  size-adjust: 91.46%;
+  ascent-override: 108.25%;
+  descent-override: 33.89%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  font-style: normal;
+  font-weight: 400 600;
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 102.45%;
+  ascent-override: 98.1%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+
+/* Line lengths are written in em, not ch: the ch unit is the width of "0" in the first font that loads, and the stand-in's zero
+   is narrower than Geist's (0.663em), which used to rewrap paragraphs when the real font arrived. 1ch of Geist = 0.663em, of Instrument Serif = 0.46em. */

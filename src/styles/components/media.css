@@ -1,0 +1,8 @@
+/* Photographs fade in once they have loaded. Only while the page's script is known to be running (html.fade, set in the head),
+   and never for longer than a few seconds, so a slow or failed script can never leave a frame empty. */
+img.photo {
+  transition: opacity var(--dur-4) var(--ease);
+}
+html.fade img.photo:not(.ld) {
+  opacity: 0;
+}

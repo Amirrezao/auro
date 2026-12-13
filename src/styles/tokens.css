@@ -1,0 +1,65 @@
+/* Design tokens: colours, type families and the page gutter.
+   Colours are written in OKLCH (even steps of lightness, so a pair that looks balanced in light stays balanced in dark).
+   The theme is a class on <body>, so the dark values are one override block; light-dark() is not used because the build tool
+   rewrites it for older browsers in a way that only follows the system setting, not a class. */
+:root {
+  /* Layout idea: a gallery wall. Bone-white space, black type set very large,
+     each stone gets a full-bleed colour room, and every tool sits quietly in the margin. */
+  --bg: oklch(96.66% 0.0026 106.4);
+  --sheet: oklch(100% 0 0);
+  --fg: oklch(14.48% 0 0);
+  --grey: oklch(51.49% 0.0086 80.7);
+  --rule: oklch(88.24% 0.0071 88.6);
+  --act: oklch(14.48% 0 0);
+  --act-fg: oklch(100% 0 0);
+  --err: oklch(46.53% 0.1719 14.1);
+  /* picture frames: one lightness and a faint chroma, tinted by the stone's own hue (--hue, set per element from the stone's data) */
+  --frame-L: 92.6%;
+  --frame-C: 0.0115;
+  --gold: oklch(68.08% 0.1013 81.6);
+
+  /* the same in both themes: the black and bone surfaces (footer, intro, journey band) and the lights on them */
+  --ink: oklch(14.48% 0 0);
+  --bone: oklch(96.66% 0.0026 106.4);
+  --bone-2: oklch(95.81% 0.0041 91.4);
+  --paper: oklch(100% 0 0);
+  --ink-grey: oklch(72.59% 0.0092 84.6);
+  --glint: oklch(88.04% 0.0637 88.2);
+  --heart: oklch(49.61% 0.1794 12.6);
+  --candle: oklch(27.85% 0.047 56.2);
+  --candle-text: oklch(90.54% 0.0782 74.7);
+  --ember: oklch(62.19% 0.1448 53.5);
+  --ember-deep: oklch(16.11% 0.0398 55.2);
+
+  --display: 'Instrument Serif', 'Instrument Serif Fallback', 'Didot', 'Bodoni 72', Georgia, serif;
+  --body: 'Geist', 'Geist Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --gut: clamp(18px, 4vw, 56px);
+  color-scheme: light;
+}
+body.dark {
+  --bg: oklch(16.42% 0.0021 286.2);
+  --sheet: oklch(20.99% 0.0039 286.1);
+  --fg: oklch(95.81% 0.0041 91.4);
+  --grey: oklch(68.37% 0.0094 84.6);
+  --rule: oklch(29.39% 0.0036 286.2);
+  --act: oklch(95.81% 0.0041 91.4);
+  --act-fg: oklch(16.42% 0.0021 286.2);
+  --err: oklch(77.59% 0.1367 7.6);
+  --frame-L: 24%;
+  --frame-C: 0.02;
+  color-scheme: dark;
+}
+
+/* screens that show more than sRGB: the warm colours get their extra chroma, the neutrals stay as they are */
+@media (color-gamut: p3) {
+  :root {
+    --gold: oklch(70% 0.125 81.6);
+    --glint: oklch(89% 0.082 88.2);
+    --heart: oklch(50% 0.215 12.6);
+    --ember: oklch(64% 0.18 53.5);
+    --err: oklch(46.5% 0.2 14.1);
+  }
+  body.dark {
+    --err: oklch(77.6% 0.15 7.6);
+  }
+}

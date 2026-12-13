@@ -1,0 +1,137 @@
+/* The live 3D diamond and its caption. Sits after the other page rules so the caption keeps its own size and colour. */
+.gemwrap {
+  position: relative;
+}
+#gem3d {
+  position: absolute;
+  inset: 0 0 54px;
+  width: 100%;
+  height: calc(100% - 54px);
+  touch-action: pan-y;
+  display: none;
+}
+/* starting: laid out (so the first frame has a size) but not yet seen */
+.gemwrap.g3s #gem3d {
+  display: block;
+  opacity: 0;
+}
+.gemwrap.g3 #gem3d {
+  display: block;
+  opacity: 1;
+  transition: opacity var(--dur-4) var(--ease);
+}
+
+/* The poster: the 3D stone's first frame, baked to an image. It holds the place until the live stone is drawn at the
+   same angle, then fades. The camera keeps a fixed vertical view, so the square poster is fitted to the height of the
+   drawing area, never the width, and the stone lands on the same pixels. The drawing (an SVG that follows the sliders)
+   takes over when the 3D stone cannot start, when the visitor moves a slider before it has, and for visitors who ask
+   for less motion (they get no 3D). */
+#gemposter {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: calc(100% - 54px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  pointer-events: none;
+  transition: opacity var(--dur-4) var(--ease);
+}
+#gemposter img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gemwrap:has(#gemposter):not(.art) #c4-art {
+  visibility: hidden;
+}
+.gemwrap.art #gemposter {
+  display: none;
+}
+.gemwrap.g3 #gemposter {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gemposter {
+    display: none;
+  }
+  .gemwrap:has(#gemposter):not(.art) #c4-art {
+    visibility: visible;
+  }
+}
+.gemwrap.g3 #c4-art {
+  visibility: hidden;
+}
+.gemcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 0.8125rem;
+  color: var(--grey);
+}
+.gemwrap.g3 .gemcap {
+  display: flex;
+}
+.gemhint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gemhint::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+#c4-art {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.gemmirror {
+  position: absolute;
+  inset: 0 0 54px;
+  width: 100%;
+  height: calc(100% - 54px);
+  pointer-events: none;
+}
+.gemcap {
+  color: var(--ink-grey);
+}
+
+/* AR Quick Look: a quiet link under the choices, only on devices that can open it */
+.arline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 4px;
+}
+.arline .lb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.arline svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.arline span {
+  font-size: 0.8125rem;
+  color: var(--grey);
+  flex: 1 1 220px;
+}
+.arline [aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}

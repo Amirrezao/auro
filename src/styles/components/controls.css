@@ -1,0 +1,55 @@
+/* Switches. <input type="checkbox" switch> is a native switch in Safari; everywhere else it is a checkbox, so the same markup is drawn as a switch
+   here with appearance:none (a track and a thumb). It keeps the checkbox behaviour, label click and keyboard, and role="switch" tells screen readers it is on or off. */
+input[switch] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  margin: 0;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--fg) 24%, transparent);
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease);
+}
+input[switch]::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.2rem;
+  inset-inline-start: 0.2rem;
+  inline-size: 1.1rem;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.3);
+  transition: transform var(--dur-spring) var(--spring);
+}
+input[switch]:checked {
+  background: var(--act);
+}
+input[switch]:checked::before {
+  transform: translateX(1.25rem);
+  background: var(--act-fg);
+}
+input[switch]:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+input[switch]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+input[switch]:disabled + span {
+  color: var(--grey);
+}
+@media (forced-colors: active) {
+  input[switch] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  input[switch]::before {
+    background: CanvasText;
+  }
+  input[switch]:checked {
+    background: Highlight;
+  }
+}

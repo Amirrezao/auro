@@ -1,0 +1,81 @@
+/* Drawn gemstones and the graphic layer behind pictures. */
+/* graphic layer */
+main,
+footer {
+  overflow-x: clip;
+}
+.sheen {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transform-origin: 50% 50%;
+}
+.pstage .art {
+  position: relative;
+}
+#soundbtn .won {
+  display: none;
+}
+#soundbtn[aria-pressed='true'] .won {
+  display: inline;
+}
+#soundbtn[aria-pressed='true'] .woff {
+  display: none;
+}
+.shead h2,
+.phead h1,
+.jhead h2,
+.quote p:first-child,
+.fbig {
+  will-change: transform;
+}
+.reveal-on .room {
+  --ox: 72%;
+  clip-path: circle(0% at var(--ox) 50%);
+  transition: clip-path 1.5s var(--ease-in-out);
+}
+.reveal-on .room.in {
+  clip-path: circle(150% at var(--ox) 50%);
+}
+.reveal-on .room .pic img.main {
+  opacity: 0;
+  transform: translateY(70px) scale(0.92);
+  transition:
+    opacity var(--dur-6) var(--ease) 0.55s,
+    transform 1.5s var(--ease-out) 0.55s;
+}
+.reveal-on .room.in .pic img.main {
+  opacity: 1;
+  transform: none;
+}
+.reveal-on .room.in .pic:hover img.main {
+  transform: scale(1.04);
+  transition-delay: 0s;
+}
+.room h2 .ch {
+  display: inline-block;
+}
+.wd {
+  display: inline-block;
+  white-space: nowrap;
+}
+.state .wd {
+  display: inline;
+}
+.reveal-on .room h2 .ch {
+  opacity: 0;
+  transform: translateY(55%) rotate(4deg);
+  transition:
+    opacity var(--dur-5) var(--ease),
+    transform var(--dur-6) var(--ease-out);
+  transition-delay: calc(0.45s + var(--i) * 0.05s);
+}
+.reveal-on .room.in h2 .ch {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 1100px) {
+  .reveal-on .room {
+    --ox: 50%;
+  }
+}

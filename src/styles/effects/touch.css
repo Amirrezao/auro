@@ -1,0 +1,25 @@
+/* Touch: nothing to hover, so a press shows itself. A control sinks a little while the finger is down and comes back
+   with a spring. Only phones and tablets (no hover, coarse pointer) get this; a mouse keeps its hover states.
+   The pictures that already have their own transitions (cards, gift options) only dim while pressed, so their own
+   transitions are not replaced. */
+@media (hover: none) and (pointer: coarse) {
+  :is(.cta, .tbtn, .ico, .gopt, .tile, .card .frame, .jcard, .stone6, .list a) {
+    touch-action: manipulation;
+  }
+  :is(.tbtn, .ico, .tile, .jcard, .stone6) {
+    transition: scale var(--dur-spring) var(--spring);
+  }
+  .cta {
+    transition:
+      scale var(--dur-spring) var(--spring),
+      transform var(--dur-2),
+      opacity var(--dur-2);
+  }
+  :is(.cta, .tbtn, .ico, .tile, .jcard, .stone6):active {
+    scale: 0.965;
+    transition: scale var(--dur-1) var(--ease-out);
+  }
+  :is(.card .frame, .gopt, .list a):active {
+    opacity: 0.78;
+  }
+}

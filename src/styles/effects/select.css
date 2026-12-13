@@ -1,0 +1,87 @@
+/* Customisable <select> (appearance: base-select, Chrome and Edge 135+, Safari 27). The closed control keeps the look it already has on each page;
+   this adds the open list: a sheet with rounded corners, a check beside the chosen option and a small spring when it opens.
+   It is only used with a mouse or trackpad: on a phone the system's own picker is better, and base-select would remove it. Other browsers keep the native list. */
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      min-inline-size: 9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    select:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+    select::picker-icon {
+      content: '';
+      inline-size: 0.45em;
+      block-size: 0.45em;
+      border-inline-end: 1.5px solid currentColor;
+      border-block-end: 1.5px solid currentColor;
+      rotate: 45deg;
+      translate: 0 -0.12em;
+      transition: rotate var(--dur-2) var(--ease-out);
+    }
+    select:open::picker-icon {
+      rotate: 225deg;
+      translate: 0 0.1em;
+    }
+    ::picker(select) {
+      min-inline-size: anchor-size(self-inline);
+      margin-block: 0.4rem;
+      padding: 0.35rem;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      background: var(--sheet);
+      color: var(--fg);
+      box-shadow: 0 18px 40px oklch(0 0 0 / 0.16);
+      transition:
+        opacity var(--dur-2) var(--ease),
+        transform var(--dur-spring) var(--spring-soft),
+        display var(--dur-spring) allow-discrete,
+        overlay var(--dur-spring) allow-discrete;
+    }
+    /* the list starts a little higher and transparent each time it opens, and settles with a spring */
+    @starting-style {
+      ::picker(select) {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+      }
+    }
+    select option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.6rem;
+      font-size: 0.9375rem;
+      color: var(--fg);
+      background: transparent;
+      cursor: pointer;
+    }
+    select option:hover,
+    select option:focus-visible {
+      background: color-mix(in oklab, var(--fg) 8%, transparent);
+      outline: 0;
+    }
+    select option:checked {
+      font-weight: 600;
+    }
+    select option::checkmark {
+      content: '✓';
+      order: 1;
+      margin-inline-start: auto;
+      font-size: 0.85em;
+    }
+    select option:not(:checked)::checkmark {
+      visibility: hidden;
+    }
+  }
+}

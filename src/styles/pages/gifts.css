@@ -1,0 +1,99 @@
+/* Gift finder. */
+/* gifts */
+.gq {
+  font: italic 400 clamp(3.25rem, 6.4vw, 6.5rem)/0.92 var(--display);
+  letter-spacing: -0.03em;
+  margin: 8px 0 34px;
+}
+.gopts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.gopts.six {
+  grid-template-columns: repeat(3, 1fr);
+}
+.gopt {
+  --hue: 20;
+  position: relative;
+  border: 0;
+  text-align: start;
+  padding: 24px 22px 26px;
+  background: oklch(var(--frame-L) var(--frame-C) var(--hue));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 280px;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    background var(--dur-3);
+}
+.gopt:hover {
+  transform: translateY(-6px);
+}
+.gopt[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+.gimg {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.gimg img {
+  width: 58%;
+  filter: drop-shadow(0 14px 16px oklch(0 0 0 / 0.28));
+  transition: transform var(--dur-4) var(--ease-out);
+}
+.gopt:hover .gimg img {
+  transform: rotate(-8deg) scale(1.06);
+}
+.gopt strong {
+  font: 400 2rem/1 var(--display);
+}
+.gopt span:not(.gimg) {
+  color: color-mix(in oklch, var(--grey) 85%, var(--fg));
+  font-size: 0.875rem;
+}
+.gback {
+  margin-top: 24px;
+}
+.gin {
+  animation: gin var(--dur-4) var(--ease-out);
+}
+@keyframes gin {
+  from {
+    opacity: 0.1;
+    transform: translateY(18px);
+  }
+}
+.gres {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.why {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.why li {
+  font-size: 0.8125rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+}
+.gres .cta {
+  align-self: flex-start;
+  padding: 11px 20px;
+  font-size: 0.875rem;
+}
+.gq:focus {
+  outline: none;
+}
+.actions .lb {
+  align-self: center;
+}

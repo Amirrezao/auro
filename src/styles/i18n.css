@@ -1,0 +1,32 @@
+/* Languages other than English. The pages are written with logical properties (inline-start, inline-end), so a right-to-left
+   page mirrors by itself; this file is a separate stylesheet, fetched only when a language other than English is chosen. It holds only what cannot mirror that way: type, direction-bound movements and a few strings drawn by CSS. */
+
+@layer effects {
+  /* Words drawn by CSS */
+  html:lang(fr) .ov-x::before {
+    content: 'Fermer';
+  }
+
+  /* Movements and origins that point in a direction */
+  :dir(rtl) .backlink:hover span {
+    transform: translateX(4px);
+  }
+  :dir(rtl) .ov.drawer .ov-panel {
+    animation-name: slide-rtl;
+  }
+  @keyframes slide-rtl {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  :dir(rtl) input[switch]:checked::before {
+    transform: translateX(-1.25rem);
+  }
+  :dir(rtl) .readbar {
+    transform-origin: 100% 50%;
+  }
+  /* Numbers, prices and codes inside right-to-left text keep their own order */
+  :dir(rtl) :is(.price, output, .sum dd, time) {
+    unicode-bidi: isolate;
+  }
+}

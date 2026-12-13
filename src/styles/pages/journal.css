@@ -1,0 +1,176 @@
+/* Journal list and articles. */
+/* journal */
+.jlead {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(20px, 4vw, 64px);
+  align-items: center;
+  text-decoration: none;
+  margin-bottom: clamp(50px, 7vw, 100px);
+}
+.jlead h2 {
+  font-size: clamp(3.25rem, 6vw, 6.25rem);
+  letter-spacing: -0.03em;
+  margin: 14px 0 18px;
+}
+.jlead p {
+  color: var(--grey);
+  font-size: 1.125rem;
+  max-width: 27.85em;
+}
+.jart {
+  aspect-ratio: 3/2;
+}
+.jart img.photo {
+  width: 62%;
+  height: 72%;
+}
+.jdate {
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.jcard {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jcard h3 {
+  font-size: clamp(2.125rem, 3.4vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+.jcard p:last-child {
+  color: var(--grey);
+}
+.jcard:hover h3,
+.jlead:hover h2 {
+  font-style: italic;
+}
+.post header {
+  max-width: 900px;
+  margin: 22px 0 40px;
+}
+.post h1 {
+  font-size: clamp(3.75rem, 8vw, 8.75rem);
+  letter-spacing: -0.04em;
+}
+.dek {
+  font-size: 1.3125rem;
+  color: var(--grey);
+  margin: 20px 0 12px;
+  max-width: 33.15em;
+}
+.post .jart {
+  aspect-ratio: auto;
+  height: clamp(260px, 40vw, 560px);
+  margin-bottom: 56px;
+}
+.post .jart img.photo {
+  width: auto;
+  height: clamp(220px, 34vw, 476px);
+  max-width: 80%;
+  aspect-ratio: 1;
+}
+.pbody {
+  max-width: 650px;
+  margin: 0 auto 80px;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+.pbody p {
+  margin: 0 0 20px;
+}
+.pbody > .sum + p::first-letter {
+  float: inline-start;
+  font: italic 400 6rem/0.8 var(--display);
+  margin: 8px 0 0;
+  margin-inline-end: 14px;
+}
+.pbody h3 {
+  font-size: 2.375rem;
+  margin: 44px 0 12px;
+}
+.pbody blockquote {
+  margin: 44px 0;
+  font: italic 400 clamp(2rem, 3.4vw, 2.875rem)/1.15 var(--display);
+  letter-spacing: -0.01em;
+}
+
+/* key points, contents, sharing and the next article */
+.pgrid {
+  display: block;
+}
+.pside {
+  max-width: 650px;
+  margin: 0 auto 36px;
+}
+.toc h2,
+.sum h2 {
+  font: 500 0.75rem/1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin: 0 0 12px;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.toc a {
+  display: inline-block;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 4px 0 2px;
+}
+.toc a:hover {
+  border-color: currentColor;
+}
+.sum {
+  margin: 0 0 44px;
+  padding: 22px 24px;
+  border: 1px solid var(--rule);
+}
+.sum ul {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.sum li + li {
+  margin-top: 8px;
+}
+.pbody h3 {
+  scroll-margin-top: 88px;
+}
+.pshare {
+  margin: 40px 0 0;
+}
+.jall {
+  margin: 28px 0 0;
+}
+@media (min-width: 1100px) {
+  .pgrid {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 650px);
+    justify-content: center;
+    gap: clamp(40px, 5vw, 88px);
+    align-items: start;
+  }
+  .pside {
+    position: sticky;
+    top: 96px;
+    margin: 0;
+  }
+  .toc ol {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pgrid .pbody {
+    margin: 0 0 80px;
+  }
+}

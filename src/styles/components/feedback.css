@@ -1,0 +1,43 @@
+/* Toast message and empty states. */
+.toast {
+  position: fixed;
+  inset: auto auto 22px 50%;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  transform: translate(-50%, 0);
+  background: var(--act);
+  color: var(--act-fg);
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  display: none;
+  gap: 16px;
+  align-items: center;
+  max-width: calc(100% - 32px);
+  transition:
+    transform var(--dur-spring) var(--spring),
+    display var(--dur-spring) allow-discrete,
+    overlay var(--dur-spring) allow-discrete;
+}
+.toast:popover-open {
+  display: flex;
+}
+@starting-style {
+  .toast:popover-open {
+    transform: translate(-50%, 200%);
+  }
+}
+.toast:not(:popover-open) {
+  transform: translate(-50%, 200%);
+}
+.toast a {
+  font-weight: 600;
+}
+.empty {
+  min-height: 46svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

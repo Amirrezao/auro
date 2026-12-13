@@ -1,0 +1,256 @@
+/* Atelier page. */
+/* atelier */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+.story .frame {
+  aspect-ratio: 4/3;
+}
+.story .frame svg {
+  width: 90%;
+  height: 90%;
+}
+.frame.scene img.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+.story p {
+  font-size: 1.1875rem;
+  max-width: 34.48em;
+}
+.story p + p {
+  margin-top: 18px;
+}
+.four {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+.four .frame {
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+.four .frame svg {
+  width: 86%;
+  height: 86%;
+}
+.four .ctl {
+  display: grid;
+  gap: 26px;
+}
+.four label {
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.four label output {
+  font: italic 400 1.75rem/1 var(--display);
+}
+/* the grade sliders only: the shape, light and metal choices are hidden radio inputs that must keep their small hidden size */
+.four input[type='range'] {
+  width: 100%;
+  margin: 10px 0 6px;
+}
+.four p {
+  color: var(--grey);
+  font-size: 0.9375rem;
+  min-height: 2.9em;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  padding: 28px 0;
+  padding-inline-end: 24px;
+}
+.steps li + li {
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--rule);
+}
+.steps li::before {
+  content: counter(s, decimal-leading-zero);
+  font-size: 0.875rem;
+  color: var(--grey);
+  display: block;
+  margin-bottom: 20px;
+}
+.steps h3 {
+  font-size: 2.25rem;
+  margin-bottom: 10px;
+}
+.steps p {
+  color: var(--grey);
+  font-size: 0.9375rem;
+}
+.band {
+  background: var(--ink);
+  color: var(--bone-2);
+  padding: clamp(70px, 10vw, 140px) 0;
+}
+.band .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.band h2 {
+  font-size: clamp(3.25rem, 6vw, 6rem);
+  letter-spacing: -0.03em;
+}
+.band p {
+  color: var(--ink-grey);
+  max-width: 30.5em;
+  margin-top: 18px;
+}
+.marks {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.marks svg {
+  width: 104px;
+  height: 104px;
+}
+/* shape of the 3D stone: a segmented choice, real radio buttons underneath */
+.gshape {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.gshape legend {
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.gshape .seg {
+  flex-wrap: wrap;
+}
+.gshape label {
+  display: block;
+  cursor: pointer;
+}
+.gshape label span {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.gshape input:checked + span {
+  background: var(--sheet);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.12);
+}
+.gshape input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.gshape p {
+  margin-top: 10px;
+}
+
+/* visits */
+.atl-book {
+  margin-top: 22px;
+}
+.visitapp {
+  min-height: 720px;
+  max-width: 860px;
+}
+.vform .vf {
+  border: 0;
+  padding: 0;
+  margin: 0 0 40px;
+  min-inline-size: 0;
+}
+.vform legend {
+  padding: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.vform legend small {
+  font: 400 0.875rem var(--body);
+  color: var(--grey);
+  margin-inline-start: 8px;
+}
+.vkinds {
+  display: grid;
+  gap: 12px;
+}
+.vchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vchip {
+  cursor: pointer;
+}
+.vchip span {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.vchip:hover span {
+  border-color: var(--fg);
+}
+.vchip:has(input:checked) span {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.vchip:has(input:focus-visible) span {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.vchip:has(input:disabled) {
+  cursor: not-allowed;
+}
+.vchip:has(input:disabled) span {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.vchip small {
+  font-size: 0.75rem;
+}
+.vhint {
+  color: var(--grey);
+  margin: 0;
+}
+.vkinds .radio:has(input:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.vdone .vsum {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+.vdone .vref {
+  margin: 0 0 22px;
+  color: var(--grey);
+}
+.vdone .formh:focus {
+  outline: none;
+}
+.vform textarea.text {
+  width: 100%;
+}

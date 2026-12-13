@@ -1,0 +1,35 @@
+/* Frosted header variants. */
+.lg-soft .top {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+.lg-on .top {
+  background: color-mix(in srgb, var(--bg) 66%, transparent);
+  backdrop-filter: url(#lgf) blur(5px) saturate(1.7) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    inset 0 -1px 0 oklch(1 0 0 / 0.35),
+    0 8px 24px -18px oklch(0 0 0 / 0.35);
+}
+.lg-on .top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    oklch(1 0 0 / 0.28),
+    oklch(1 0 0 / 0) 38%,
+    oklch(1 0 0 / 0) 70%,
+    oklch(1 0 0 / 0.18)
+  );
+  mix-blend-mode: soft-light;
+}
+.lg-on .dark .top {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.lg-on .dark .top::after {
+  display: none;
+}

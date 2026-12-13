@@ -1,0 +1,7 @@
+/* Box model and text-size reset. */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}

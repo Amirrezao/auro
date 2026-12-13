@@ -1,0 +1,12 @@
+/* People who ask for less motion: nothing slides, loops or springs. Changes of colour and opacity stay, but very short (the motion tokens already
+   shrink; this catches the few long ones that are not tokens, such as the opening scenes and the room reveal). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.12s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

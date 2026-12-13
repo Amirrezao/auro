@@ -1,0 +1,126 @@
+/* Element defaults: body, media, links, form controls, headings, selection and small helpers. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  transition:
+    background var(--dur-3),
+    color var(--dur-3);
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+picture {
+  display: contents;
+}
+/* the <source> list of a picture is never drawn; without this it counts as an empty row in a grid frame and pushes the photo off centre */
+picture > source {
+  display: none;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+}
+/* body copy: no single word left alone on the last line; headings and quotes balance their lines instead (set on h1-h3 above and on .quote p) */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+/* long articles: break long words at the end of a line, never fewer than three letters on either side */
+.pbody p,
+.pbody li {
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+.quote p {
+  text-wrap: balance;
+  hanging-punctuation: first;
+}
+.wrap {
+  padding: 0 var(--gut);
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.it {
+  font-style: italic;
+}
+.muted {
+  color: var(--grey);
+}
+a,
+button,
+[role='tab'],
+input,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--ink);
+  color: var(--bone);
+}
+/* text kept for reading, hidden from the eye (the split headings keep their real words here) */
+.sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* While the text of a chosen language is being put in the page is hidden, so English never flashes; a script lifts it after 1.5 seconds at most. */
+html.i18n-wait body {
+  visibility: hidden;
+}
+/* When focus or a link moves the page, keep the target clear of the sticky header (and of the buy bar on a phone): WCAG 2.4.11. */
+html {
+  scroll-padding-block: 84px 24px;
+}
+@media (max-width: 1100px) {
+  html {
+    scroll-padding-block: 76px 88px;
+  }
+}
+/* text-indent is inherited: the optical shift of a heading (fx/optical.ts) must not repeat inside its letter or word pieces */
+main :is(h1, h2) * {
+  text-indent: 0;
+}

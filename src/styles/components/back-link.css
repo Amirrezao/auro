@@ -1,0 +1,27 @@
+/* Back link above inner pages. */
+.backbar {
+  padding: 20px var(--gut) 16px;
+}
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--grey);
+  text-decoration: none;
+  transition: color var(--dur-2);
+}
+.backlink span {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.backlink:hover {
+  color: var(--fg);
+}
+.backlink:hover span {
+  transform: translateX(-4px);
+}
+@media (max-width: 600px) {
+  .backbar {
+    padding-top: 14px;
+  }
+}

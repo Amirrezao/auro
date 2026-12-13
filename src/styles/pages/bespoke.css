@@ -1,0 +1,182 @@
+/* Bespoke builder. */
+/* bespoke */
+.bsgrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  min-height: calc(100svh - 64px);
+}
+.bstage {
+  --c: oklch(0% 0 0);
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--c) 55%, var(--paper) 18%),
+    var(--c) 72%
+  );
+  display: grid;
+  place-items: center;
+  transition: background var(--dur-4);
+  overflow: hidden;
+}
+#bs-art {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.bstage svg {
+  width: 72%;
+  height: auto;
+  max-height: 82%;
+  filter: drop-shadow(0 34px 44px oklch(0 0 0 / 0.45));
+}
+.bstage .bhint {
+  position: absolute;
+  inset-inline-start: var(--gut);
+  bottom: 18px;
+  font-size: 0.8125rem;
+  color: oklch(1 0 0 / 0.7);
+}
+.bstage .bpr {
+  position: absolute;
+  inset-inline-end: var(--gut);
+  bottom: 14px;
+  font: italic 400 clamp(2.5rem, 4vw, 4rem)/1 var(--display);
+  color: var(--paper);
+}
+.cutrow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.cutbtn {
+  border: 1px solid var(--rule);
+  background: transparent;
+  padding: 10px 4px 12px;
+  border-radius: 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cutbtn svg {
+  width: 52px;
+  height: 52px;
+}
+.cutbtn[aria-pressed='true'] {
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+.rangeline {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.rangeline input {
+  flex: 1;
+  width: auto;
+}
+.rangeline output {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  text-align: end;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+.check input:disabled + span {
+  color: var(--grey);
+}
+/* the 3D view over the drawing, and the switch between them */
+.bstage .p3d {
+  inset: 0;
+}
+.bstage.p3 #bs-art {
+  opacity: 0;
+  transition: opacity var(--dur-4) var(--ease);
+}
+.bsview {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: var(--gut);
+  z-index: 3;
+  background: oklch(0 0 0 / 0.26);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.3);
+  padding: 4px;
+}
+.bsview button {
+  color: var(--paper);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  transition:
+    background var(--dur-3, 0.3s),
+    color var(--dur-3, 0.3s);
+}
+.bsview button:hover {
+  background: oklch(1 0 0 / 0.1);
+}
+.bsview button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 10px oklch(0 0 0 / 0.25);
+}
+.bstage .bhint,
+.bstage .bpr {
+  z-index: 3;
+  pointer-events: none;
+}
+/* the price, part by part */
+.bsbreak {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.bsbreak div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.bsbreak dt {
+  color: var(--grey);
+}
+.bsbreak dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.bsbreak .tot dt {
+  color: var(--fg);
+  font-weight: 500;
+}
+.bsbreak .tot dd {
+  font: italic 400 1.625rem/1 var(--display);
+}
+.bsshare {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.rangeline output {
+  min-width: 0;
+  white-space: nowrap;
+}
+.toast .tlink {
+  word-break: break-all;
+  font-weight: 500;
+}

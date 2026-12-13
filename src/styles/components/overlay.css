@@ -1,0 +1,325 @@
+/* Menu, bag drawer, currency picker, search and other full-screen layers. */
+/* overlays */
+.ov {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+}
+.ov[open] {
+  display: grid;
+}
+.ov::backdrop {
+  background: oklch(0 0 0 / 0.4);
+  animation: fade var(--dur-3) both;
+}
+html:has(dialog.ov[open]) {
+  overflow: hidden;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.ov-panel {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: auto;
+  outline: 0;
+  max-height: 100%;
+}
+.ov-x {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: var(--gut);
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 8px 0;
+  z-index: 3;
+}
+.ov-x::before {
+  content: 'Close';
+}
+.ov-x {
+  font-size: 0;
+}
+.ov-x::before {
+  font-size: 0.9375rem;
+}
+.ov.drawer {
+  justify-items: end;
+}
+.ov.drawer .ov-panel {
+  width: min(480px, 100%);
+  height: 100%;
+  padding: 24px var(--gut) 26px;
+  display: flex;
+  flex-direction: column;
+  animation: slide var(--dur-spring) var(--spring-soft) both;
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+.ov.drawer h2 {
+  font-size: 3rem;
+  margin: 0 0 20px;
+}
+.dlist {
+  flex: 1;
+  overflow: auto;
+  border-top: 1px solid var(--rule);
+}
+.ditem {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center;
+}
+.ditem .frame {
+  aspect-ratio: 1;
+}
+.ditem .frame img.photo,
+.ditem .frame svg {
+  width: 82%;
+  height: 82%;
+}
+.ditem strong {
+  font: 400 1.625rem/1 var(--display);
+}
+.ditem small {
+  display: block;
+  color: var(--grey);
+  font-size: 0.8125rem;
+  margin: 4px 0 8px;
+}
+.ditem .ctl {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ditem .qty button {
+  min-height: 32px;
+  width: 32px;
+}
+.dfoot {
+  padding-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+.dfoot .line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.ov.modal {
+  place-items: center;
+  padding: 16px;
+}
+.ov.modal .ov-panel {
+  width: min(980px, 100%);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(22px, 3vw, 40px);
+  animation: pop var(--dur-spring) var(--spring) both;
+}
+@keyframes pop {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.ov.modal h2 {
+  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  margin-bottom: 10px;
+  padding-inline-end: 60px;
+}
+.ql {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.ql .frame {
+  aspect-ratio: 1;
+}
+.ov.search {
+  align-items: start;
+}
+.ov.search .ov-panel {
+  width: 100%;
+  padding: 72px var(--gut) 40px;
+  max-height: 88dvh;
+  animation: drop var(--dur-spring) var(--spring-soft) both;
+}
+@keyframes drop {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+.sbox input {
+  font: italic 400 clamp(2.75rem, 7vw, 6.875rem)/1 var(--display);
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--fg);
+  background: none;
+  padding: 0 0 14px;
+  outline: 0;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.sbox input::placeholder {
+  color: var(--grey);
+}
+.sbox input::-webkit-search-cancel-button {
+  display: none;
+}
+.sres {
+  margin-top: 18px;
+  display: grid;
+}
+.sres a {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.sres .frame {
+  aspect-ratio: 1;
+}
+.sres strong {
+  font: 400 1.75rem/1 var(--display);
+  display: block;
+}
+.sres small {
+  color: var(--grey);
+  font-size: 0.875rem;
+}
+.sres a:hover strong {
+  font-style: italic;
+}
+.sizetab {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin-top: 16px;
+}
+.sizetab th,
+.sizetab td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--rule);
+}
+.sizetab thead th {
+  font-size: 0.8125rem;
+  color: var(--grey);
+  font-weight: 400;
+}
+.ov.menu .ov-panel {
+  position: absolute;
+  inset: 0;
+  padding: 0 var(--gut);
+  display: flex;
+  flex-direction: column;
+  animation: fade var(--dur-3) both;
+}
+.ov.menu .ov-x {
+  top: 14px;
+  inset-inline-start: var(--gut);
+  inset-inline-end: auto;
+}
+.mtop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  flex: none;
+}
+.mgrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  margin-top: clamp(20px, 5vw, 60px);
+  flex: 1;
+}
+.mlinks {
+  display: flex;
+  flex-direction: column;
+}
+.mlinks a {
+  font: italic 400 clamp(2.875rem, 7vw, 6.5rem)/1 var(--display);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  padding: 4px 0;
+  transition:
+    padding var(--dur-3),
+    color var(--dur-3);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.mlinks a:hover {
+  padding-inline-start: 22px;
+  color: var(--grey);
+}
+.mlinks a[aria-current='page'] {
+  color: var(--grey);
+}
+.mlinks .count {
+  font: 500 0.9375rem/1 var(--body);
+  font-style: normal;
+}
+.mside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+.mside .mgem img {
+  width: 60%;
+  max-width: 240px;
+  filter: drop-shadow(0 20px 26px oklch(0 0 0 / 0.3));
+}
+.mtools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mtools select {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--fg);
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.mfoot {
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--grey);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--rule);
+}

@@ -1,0 +1,124 @@
+/* Page transitions. Moving between pages is a real page load; browsers that support it animate between the two
+   documents, and src/site/page-transitions.ts names the kind of move as a type. The header stays put throughout.
+   Visitors who ask for less motion get plain page loads: the opt-in sits inside the media query. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.top {
+  view-transition-name: top;
+}
+::view-transition-group(top) {
+  animation: none;
+}
+
+/* deeper into the site, and the default: the old page softly lifts and fades, the new one settles into place a beat later.
+   Only opacity and a short drift, overlapping, so it reads as one smooth movement rather than a wipe. */
+::view-transition-old(root) {
+  animation: vtOut var(--dur-3) var(--ease-leave) both;
+}
+::view-transition-new(root) {
+  animation: vtIn var(--dur-4) var(--ease-settle) 0.08s both;
+}
+@keyframes vtOut {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes vtIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* back up, or the Back button: the same movement played the other way */
+html:active-view-transition-type(up) {
+  &::view-transition-old(root) {
+    animation: vtDown var(--dur-3) var(--ease-leave) both;
+  }
+  &::view-transition-new(root) {
+    animation: vtFromTop var(--dur-4) var(--ease-settle) 0.08s both;
+  }
+}
+@keyframes vtDown {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes vtFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+/* a page at the same depth: a short cross-fade with a slight drift */
+html:active-view-transition-type(across) {
+  &::view-transition-old(root) {
+    animation: vtFade var(--dur-3) var(--ease-leave) both;
+  }
+  &::view-transition-new(root) {
+    animation: vtRise var(--dur-4) var(--ease-settle) 0.08s both;
+  }
+}
+@keyframes vtFade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vtRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* a picture flies between the pages: the pages themselves only cross-fade, so the eye follows the picture */
+html:active-view-transition-type(morph) {
+  &::view-transition-old(root) {
+    animation: vtFade var(--dur-3) var(--ease) both;
+  }
+  &::view-transition-new(root) {
+    animation: vtRise var(--dur-4) var(--ease-out) 0.15s both;
+  }
+}
+::view-transition-group(piece) {
+  animation-duration: var(--dur-5);
+  animation-timing-function: var(--ease-out);
+  z-index: 1;
+}
+/* both captures are the same photograph: the new one rides on top, and the old one bows out early so the two
+   files (different widths) never show a double edge */
+::view-transition-old(piece),
+::view-transition-new(piece) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(piece) {
+  animation: vtFade var(--dur-2) var(--ease) 0.15s both;
+}
+/* the old page sent a picture this page has no place for: let it fade where it was */
+html:active-view-transition-type(lost)::view-transition-old(piece) {
+  animation: vtFade var(--dur-3) var(--ease) both;
+}
+
+/* Browsers without page transitions (and pages reached without one): the page leaves with a short fade when a link is
+   followed, and the next page fades in. Set up by the same script in <head>; nothing happens with less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.page-in main,
+  html.page-in footer {
+    animation: vtRise var(--dur-4) var(--ease-settle) both;
+  }
+  html.page-out main,
+  html.page-out footer {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur-1) var(--ease-leave),
+      transform var(--dur-1) var(--ease-leave);
+  }
+}

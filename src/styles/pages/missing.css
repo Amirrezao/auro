@@ -1,0 +1,33 @@
+/* Page not found. */
+/* 404 */
+.missing {
+  overflow: hidden;
+  min-height: calc(100svh - 64px);
+  display: grid;
+  align-items: center;
+  padding: 60px 0;
+}
+.missing .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.m404 {
+  font: italic 400 clamp(8.75rem, 22vw, 22.5rem)/0.8 var(--display);
+  letter-spacing: -0.05em;
+}
+.missing h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  margin: 18px 0 16px;
+}
+.missing p {
+  color: var(--grey);
+  font-size: 1.125rem;
+}
+.mgem2 svg {
+  width: 100%;
+  max-width: 440px;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 30px 40px oklch(0 0 0 / 0.3));
+}

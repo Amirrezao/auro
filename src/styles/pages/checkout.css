@@ -1,0 +1,332 @@
+/* Bag, checkout steps and order confirmation. */
+/* bag + checkout */
+.two {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: clamp(30px, 6vw, 96px);
+  align-items: start;
+  padding-bottom: 100px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 22px;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+}
+.item:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+.item .frame {
+  aspect-ratio: 1;
+}
+.item h3 {
+  font-size: 1.875rem;
+}
+.item .sub {
+  color: var(--grey);
+  font-size: 0.875rem;
+  margin: 6px 0 12px;
+}
+.item .ctl {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.item .qty button {
+  min-height: 38px;
+  width: 38px;
+}
+.item .price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.extras {
+  margin-top: 30px;
+  display: grid;
+  gap: 22px;
+  max-width: 520px;
+}
+.promo {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+}
+.ok {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.err {
+  color: var(--err);
+  font-size: 0.8125rem;
+  margin-top: 6px;
+}
+.sum {
+  background: var(--sheet);
+  padding: 30px;
+  position: sticky;
+  top: 88px;
+}
+.sum h2 {
+  font-size: 2.375rem;
+  margin-bottom: 18px;
+}
+.sum dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 16px;
+  font-size: 0.9375rem;
+}
+.sum dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.sum .tot {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.sum .cta {
+  margin-top: 24px;
+}
+.mini {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9375rem;
+}
+.mini .frame {
+  aspect-ratio: 1;
+}
+.mini .frame img.photo {
+  width: 80%;
+  height: 80%;
+}
+.mini small {
+  display: block;
+  color: var(--grey);
+  font-size: 0.8125rem;
+}
+.mini > span {
+  font-variant-numeric: tabular-nums;
+}
+.stepper {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+}
+.stepper li {
+  padding: 0 0 14px;
+  color: var(--grey);
+  font-weight: 500;
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.stepper li b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.stepper li[aria-current='step'] {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+.stepper li.done {
+  color: var(--fg);
+}
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+}
+.form .full {
+  grid-column: 1/-1;
+}
+.field label {
+  display: block;
+  margin-bottom: 2px;
+}
+.field :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--err);
+}
+.radio {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  border-radius: 14px;
+}
+.radio:has(input:checked) {
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+.radio input {
+  margin-top: 4px;
+  accent-color: var(--act);
+}
+.radio strong {
+  display: block;
+  font-weight: 500;
+}
+.radio span {
+  color: var(--grey);
+  font-size: 0.875rem;
+}
+.radio em {
+  margin-inline-start: auto;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.formh {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin: 0 0 22px;
+}
+.formh.gap {
+  margin-top: 44px;
+}
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.demo {
+  border-inline-start: 2px solid var(--fg);
+  padding: 10px 14px;
+  margin: 0 0 26px;
+  font-size: 0.9375rem;
+  color: var(--grey);
+}
+.review {
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+.review h3 {
+  font: 500 0.8125rem/1.3 var(--body);
+  color: var(--grey);
+  margin-bottom: 6px;
+  letter-spacing: 0;
+}
+
+/* confirmed */
+.done {
+  padding: clamp(60px, 9vw, 140px) 0 clamp(40px, 5vw, 70px);
+}
+.done h1 {
+  font-size: clamp(5.625rem, 14vw, 15rem);
+  letter-spacing: -0.045em;
+}
+.done p {
+  color: var(--grey);
+  font-size: 1.125rem;
+  max-width: 34.48em;
+  margin-top: 24px;
+}
+.done .ord {
+  color: var(--fg);
+  font-weight: 600;
+}
+.tline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.tline li {
+  padding: 26px 0;
+  padding-inline-end: 22px;
+  position: relative;
+}
+.tline li + li {
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--rule);
+}
+.tline time {
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.tline h3 {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+.tline p {
+  color: var(--grey);
+  font-size: 0.9375rem;
+}
+
+/* On a phone only the current step keeps its name on screen (the others keep it for screen readers), so the row fits without scrolling. */
+@media (max-width: 600px) {
+  .stepper {
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+  .stepper li {
+    flex: none;
+  }
+  .stepper li:not([aria-current]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* checkout: required note, error summary, order page printed */
+.reqnote {
+  margin: -8px 0 18px;
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.errsum {
+  grid-column: 1/-1;
+  border: 1px solid var(--err);
+  padding: 14px 18px;
+  border-radius: 2px;
+}
+.errsum p {
+  margin: 0 0 6px;
+}
+.errsum ul {
+  margin: 0;
+  padding-inline-start: 1.1em;
+}
+.errsum a {
+  color: var(--err);
+}
+@media print {
+  header.top,
+  footer,
+  #intro,
+  .toast,
+  .actions,
+  .backbar,
+  .readbar {
+    display: none !important;
+  }
+  body {
+    background: oklch(100% 0 0);
+    color: oklch(0 0 0);
+  }
+}
