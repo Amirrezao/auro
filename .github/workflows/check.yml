@@ -1,0 +1,30 @@
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build
+      # Every page on a phone: bytes by kind, requests, failed requests, largest paint, layout shift, blocking time
+      - run: npm run budget
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      # The visitor flows: filters, bag, checkout, saved pieces and the rest
+      - run: npm run test:pages
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
