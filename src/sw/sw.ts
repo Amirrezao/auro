@@ -2,7 +2,8 @@
    - The files every page needs (stylesheet, script, fonts) and an offline page are stored when the worker installs.
    - Pages come from the network first, so a visitor always gets the current page; a page they have seen before is
      the fallback, and the offline page after that. Navigation preload keeps the network path as fast as without a worker.
-   - Pictures are shown from storage at once and refreshed in the background.
+   - Pictures are shown from storage at once and refreshed in the background. A picture request that fails is sent
+     once more a moment later, so a short drop in the signal does not leave an empty frame.
    The build writes the file list and a version into the two constants declared below. */
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
@@ -82,10 +83,21 @@ async function page(event: FetchEvent): Promise<Response> {
   }
 }
 
+/** A picture request that fails outright (the signal dropped for a moment) is sent once more before giving up. */
+const RETRY_MS = 1200;
+async function fetchPicture(request: Request): Promise<Response> {
+  try {
+    return await fetch(request);
+  } catch {
+    await new Promise(r => setTimeout(r, RETRY_MS));
+    return fetch(request);
+  }
+}
+
 async function picture(event: FetchEvent): Promise<Response> {
   const cache = await caches.open(IMAGES);
   const stored = await cache.match(event.request);
-  const refresh = fetch(event.request).then(response => {
+  const refresh = fetchPicture(event.request).then(response => {
     if (response.ok) {
       cache.put(event.request, response.clone()).then(() => trim(IMAGES, MAX_IMAGES));
     }
