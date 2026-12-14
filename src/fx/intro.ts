@@ -26,7 +26,8 @@ export function setup() {
         document.documentElement.classList.remove('intro-on');
         setTimeout(() => el.remove(), 1000);
       };
-      el.addEventListener('click', done);
+      /* the first touch lifts the curtain at once, rather than waiting for the finger to come up */
+      el.addEventListener('pointerdown', done);
       addEventListener('keydown', done, { once: true });
       setTimeout(done, 2900);
     });
