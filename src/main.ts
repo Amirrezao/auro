@@ -20,6 +20,7 @@ import { setup as setupFxHaptics } from './fx/haptics';
 import { setup as setupFeaturesPiece3d } from './features/piece3d';
 import { setup as setupFeaturesBespoke3d } from './features/bespoke3d';
 import { setup as setupFeaturesVisit } from './features/visit-loader';
+import { setup as setupUiPictureRetry } from './ui/picture-retry';
 
 /* The order matters: several features listen for the same clicks, and they run in the order they were set up. */
 setupCoreLang();
@@ -44,3 +45,4 @@ setupFxHaptics();
 setupFeaturesPiece3d();
 setupFeaturesBespoke3d();
 setupFeaturesVisit();
+setupUiPictureRetry();
