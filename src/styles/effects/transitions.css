@@ -122,3 +122,28 @@ html:active-view-transition-type(lost)::view-transition-old(piece) {
       transform var(--dur-1) var(--ease-leave);
   }
 }
+
+/* A link was followed and the next page is slow to answer: a thin line runs along the top of the screen
+   (the class is set by the script in <head>). With less motion the line simply stays still. */
+html.nav-wait::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 1000;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) 0 0 / 40% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.nav-wait::after {
+    animation: navWait 1.1s var(--ease-in-out) infinite;
+  }
+}
+@keyframes navWait {
+  from {
+    background-position: -70% 0;
+  }
+  to {
+    background-position: 170% 0;
+  }
+}

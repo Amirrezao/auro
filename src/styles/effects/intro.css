@@ -13,8 +13,10 @@
   clip-path: inset(0 0 0 0);
   transition: clip-path var(--dur-6) var(--ease-in-out);
 }
+/* while it slides away it no longer catches touches: a tap meant for a link underneath reaches the link */
 #intro.out {
   clip-path: inset(0 0 100% 0);
+  pointer-events: none;
 }
 .intro-on body {
   overflow: hidden;
