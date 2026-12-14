@@ -165,6 +165,31 @@ export function pageTransitions() {
     addEventListener('pageshow', () => document.documentElement.classList.remove('page-out'));
   }
 
+  /* On a slow connection the next page can take a while to answer, and until it does the old page stays as it is:
+     a tap seems to do nothing. When a link to another page of the site has been followed and the page is still here a
+     moment later, a thin line runs along the top of the screen (effects/transitions.css) to show it is on its way. */
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  const stopWait = () => {
+    clearTimeout(wait);
+    document.documentElement.classList.remove('nav-wait');
+  };
+  addEventListener('click', e => {
+    const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin)
+      return;
+    if (a.pathname === location.pathname && a.search === location.search) return;
+    stopWait();
+    wait = setTimeout(() => {
+      document.documentElement.classList.add('nav-wait');
+      /* a navigation that never happens (stopped by the visitor) must not leave the line running */
+      wait = setTimeout(stopWait, 20000);
+    }, 350);
+  });
+  addEventListener('pagehide', stopWait);
+  addEventListener('pageshow', stopWait);
+
   /* back on a page kept in memory: no picture may keep its name from the last flight */
   addEventListener('pageshow', e => e.persisted && clear());
 }
